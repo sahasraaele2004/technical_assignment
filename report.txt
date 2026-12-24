@@ -1,0 +1,57 @@
+Rows: 10000  Failure rate: 3.39%
+
+== Logistic Regression ==
+Best params: {'clf__C': 0.1}
+Confusion matrix [[TN FP] [FN TP]]: [[1642, 290], [9, 59]]
+              precision    recall  f1-score   support
+
+           0      0.995     0.850     0.917      1932
+           1      0.169     0.868     0.283        68
+
+    accuracy                          0.851      2000
+   macro avg      0.582     0.859     0.600      2000
+weighted avg      0.966     0.851     0.895      2000
+
+Permutation importance (drop in PR-AUC):
+torque          0.384
+rpm             0.260
+tool_wear       0.221
+power_w         0.167
+temp_diff       0.047
+strain          0.039
+process_temp    0.018
+quality        -0.004
+air_temp       -0.021
+
+== Random Forest ==
+Best params: {'clf__max_depth': 10, 'clf__min_samples_leaf': 3, 'clf__n_estimators': 300}
+Confusion matrix [[TN FP] [FN TP]]: [[1892, 40], [7, 61]]
+              precision    recall  f1-score   support
+
+           0      0.996     0.979     0.988      1932
+           1      0.604     0.897     0.722        68
+
+    accuracy                          0.977      2000
+   macro avg      0.800     0.938     0.855      2000
+weighted avg      0.983     0.977     0.979      2000
+
+Permutation importance (drop in PR-AUC):
+rpm             0.369
+temp_diff       0.262
+strain          0.155
+power_w         0.111
+torque          0.083
+tool_wear       0.053
+quality         0.033
+air_temp        0.026
+process_temp   -0.028
+
+model            Logistic Regression  Random Forest
+precision                      0.169          0.604
+recall                         0.868          0.897
+f1                             0.283          0.722
+roc_auc                        0.932          0.985
+pr_auc                         0.449          0.859
+train_f1                       0.271          0.804
+cv_train_pr_auc                0.488          0.999
+cv_val_pr_auc                  0.486          0.890
